@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {validateSchema} from './question-schema.mjs';
+const registry=JSON.parse(await readFile(new URL('form-questions.json',import.meta.url)));
+const urls=Object.keys(registry),a=validateSchema(registry[urls[0]],urls[0]),b=validateSchema(registry[urls[1]],urls[1]);
+assert.notEqual(a.questions[0].name,b.questions[0].name);
+assert.equal(a.questions[0].name,'entry.1626472718');
+assert.equal(a.questions[1].name,'entry.985798554');
+assert.equal(a.collectEmail,true);
+assert.throws(()=>validateSchema(a,urls[1]));
+assert.throws(()=>validateSchema({...a,questions:[{...a.questions[0],name:'emailAddress'}]},urls[0]));
+assert.throws(()=>validateSchema({...a,questions:[a.questions[0],a.questions[0]]},urls[0]));
+assert.throws(()=>validateSchema({...a,questions:[{...a.questions[0],type:'file'}]},urls[0]));
+assert.throws(()=>validateSchema({...a,formUrl:'https://evil.example'},urls[0]));
+assert.throws(()=>validateSchema({...a,questions:[{...a.questions[0],type:'radio',options:[]}]},urls[0]));
+console.log('10 form question mapping and validation checks passed.');

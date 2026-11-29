@@ -1,0 +1,50 @@
+{
+  "https://docs.google.com/forms/d/e/1FAIpQLSdiyOQNNrDQd5KldzVIl3jg4F5Za2JjfNEmgDZkhpDeRF98_w/viewform": {
+    "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdiyOQNNrDQd5KldzVIl3jg4F5Za2JjfNEmgDZkhpDeRF98_w/viewform",
+    "title": "CommonTime · Gemini live scheduling",
+    "description": "LIVE GEMINI TEST: use stingingend@gmail.com. Describe a future meeting time in ordinary words and include your time zone. Gemini will interpret your response. A real confirmation email and calendar invitation will be sent to your address. Default duration is 30 minutes.",
+    "collectEmail": true,
+    "questions": [
+      {
+        "name": "entry.1626472718",
+        "title": "Meeting Summary / Purpose",
+        "help": "",
+        "type": "text",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "entry.985798554",
+        "title": "Proposed Date and Time (e.g., Tomorrow at 2 PM)",
+        "help": "Example: Friday, November 6, 2026 at 5 PM Eastern for 30 minutes.",
+        "type": "paragraph",
+        "required": true,
+        "options": []
+      }
+    ]
+  },
+  "https://docs.google.com/forms/d/e/1FAIpQLSfA-UQvuJkVaTuOYdc2dbkIfKFV-M4NhJ0G9rBYmlIiLGnftg/viewform": {
+    "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfA-UQvuJkVaTuOYdc2dbkIfKFV-M4NhJ0G9rBYmlIiLGnftg/viewform",
+    "title": "Meeting availability",
+    "description": "Enter your email and a meeting time that works for you. Include the date and your time zone. We’ll send the confirmation and calendar invitation to the email you provide. Meetings are 30 minutes unless you request a different length.",
+    "collectEmail": true,
+    "questions": [
+      {
+        "name": "entry.974757651",
+        "title": "What is the meeting about?",
+        "help": "",
+        "type": "text",
+        "required": true,
+        "options": []
+      },
+      {
+        "name": "entry.1961313282",
+        "title": "When are you available?",
+        "help": "For example: November 6 at 5 PM Eastern for 30 minutes.",
+        "type": "paragraph",
+        "required": true,
+        "options": []
+      }
+    ]
+  }
+}

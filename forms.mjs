@@ -9,19 +9,19 @@ try{
  if(meeting.purpose)$('participantPurpose').textContent=meeting.purpose;
  if(pageId){document.querySelector('.participant-back').href='/organizer.html#pages';document.querySelector('.client-nav .brand').href='/organizer.html#pages';}
  $('participantDirect').href=form.href;$('participantFallback').href=form.href;
- if(form.href==="https://docs.google.com/forms/d/e/1FAIpQLSfA-UQvuJkVaTuOYdc2dbkIfKFV-M4NhJ0G9rBYmlIiLGnftg/viewform"){
-  const frame=$('participantForm');frame.title='CommonTime meeting request';frame.id='participantCustomForm';
-  frame.src=new URL('custom-form.html?embed=1',import.meta.url).href;
+ {
+  const frame=$('participantForm');frame.title='CommonTime custom form';
+  const custom=new URL('question-form.html',import.meta.url);custom.searchParams.set('embed','1');custom.searchParams.set('form',form.href);
+  const questions=new URLSearchParams(location.search).get('questions');if(questions)custom.searchParams.set('questions',questions);
+  frame.src=custom.href;frame.id='participantCustomForm';
+  frame.addEventListener('load',()=>{try{const main=frame.contentDocument.querySelector('.question-shell');if(main){const resize=()=>frame.style.height=(main.scrollHeight+16)+'px';new ResizeObserver(resize).observe(main);resize();}}catch{}});
   document.querySelector('.participant-provider').textContent='CommonTime';
-  document.querySelector('.participant-form-note').textContent='Choose your date, time, and meeting length.';
+  document.querySelector('.participant-form-note').textContent='Answer your organizer’s questions below.';
   document.querySelector('.participant-form-bottom span').textContent='Prefer the original form?';
- }else{
-  form.searchParams.set('embedded','true');$('participantForm').src=form.href;
-  document.querySelector('.participant-form-note').textContent='This organizer uses Google Forms. Fill out their form below.';
  }
  $('participantContent').hidden=false;$('participantFaq').hidden=false;
 }catch{
  $('participantError').hidden=false;
  $('participantErrorText').textContent='We couldn’t open this form. Ask the organizer to send you a new link.';
- $('participantForm').removeAttribute('src');
+ document.querySelector('#participantForm, #participantCustomForm')?.removeAttribute('src');
 }

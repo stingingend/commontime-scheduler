@@ -44,16 +44,16 @@ if ('IntersectionObserver' in window && !preference.matches) {
         form.searchParams.delete('embedded');
         fallback.querySelector('a').href = form.href;
         direct.href = form.href;
-        if(form.origin+form.pathname==="https://docs.google.com/forms/d/e/1FAIpQLSfA-UQvuJkVaTuOYdc2dbkIfKFV-M4NhJ0G9rBYmlIiLGnftg/viewform"){
-            frame.src = 'custom-form.html?embed=1';
+        {
+            const custom = new URL('question-form.html',location.href);custom.searchParams.set('embed','1');custom.searchParams.set('form',form.href);
+            const questions = new URLSearchParams(location.search).get('questions');if(questions)custom.searchParams.set('questions',questions);
+            frame.src = custom.href;
+  frame.addEventListener('load',()=>{try{const main=frame.contentDocument.querySelector('.question-shell');if(main){const resize=()=>frame.style.height=(main.scrollHeight+16)+'px';new ResizeObserver(resize).observe(main);resize();}}catch{}});
             frame.classList.add('custom-primary');
             frame.title = 'CommonTime meeting request';
-        }else{
-            form.searchParams.set('embedded', 'true');
-            frame.src = form.href;
         }
         frame.hidden = fallback.hidden = direct.hidden = false;
-        status.textContent = frame.classList.contains('custom-primary') ? 'Choose your date, time, and meeting length.' : 'Your organizer’s form · check the title before submitting';
+        status.textContent = 'Answer your organizer’s questions below.';
     } catch (error) {
         frame.removeAttribute('src');
         frame.hidden = fallback.hidden = direct.hidden = true;
