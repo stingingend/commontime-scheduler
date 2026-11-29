@@ -11,7 +11,7 @@ try{
  $('participantDirect').href=form.href;$('participantFallback').href=form.href;
  {
   const frame=$('participantForm');frame.title='CommonTime custom form';
-  const custom=new URL('question-form.html',import.meta.url);custom.searchParams.set('embed','1');custom.searchParams.set('form',form.href);
+  const custom=new URL('question-form.html',import.meta.url);custom.searchParams.set('v','questions3');custom.searchParams.set('embed','1');custom.searchParams.set('form',form.href);
   const questions=new URLSearchParams(location.search).get('questions');if(questions)custom.searchParams.set('questions',questions);
   frame.src=custom.href;frame.id='participantCustomForm';
   frame.addEventListener('load',()=>{try{const main=frame.contentDocument.querySelector('.question-shell');if(main){const resize=()=>frame.style.height=(main.scrollHeight+16)+'px';new ResizeObserver(resize).observe(main);resize();}}catch{}});

@@ -45,7 +45,7 @@ if ('IntersectionObserver' in window && !preference.matches) {
         fallback.querySelector('a').href = form.href;
         direct.href = form.href;
         {
-            const custom = new URL('question-form.html',location.href);custom.searchParams.set('embed','1');custom.searchParams.set('form',form.href);
+            const custom = new URL('question-form.html',location.href);custom.searchParams.set('v','questions3');custom.searchParams.set('embed','1');custom.searchParams.set('form',form.href);
             const questions = new URLSearchParams(location.search).get('questions');if(questions)custom.searchParams.set('questions',questions);
             frame.src = custom.href;
   frame.addEventListener('load',()=>{try{const main=frame.contentDocument.querySelector('.question-shell');if(main){const resize=()=>frame.style.height=(main.scrollHeight+16)+'px';new ResizeObserver(resize).observe(main);resize();}}catch{}});
