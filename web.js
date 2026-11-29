@@ -30,7 +30,7 @@ if ('IntersectionObserver' in window && !preference.matches) {
 // Invites select the form belonging to the PrototypeB installation.
 (() => {
     const provided = new URLSearchParams(location.search).get('form')
-        ?? 'https://docs.google.com/forms/d/e/1FAIpQLSchaYhJnOxO9AslMSm_c7jn4tDQyoXVjbKWwM9iZcX4O4I_FA/viewform';
+        ?? 'https://docs.google.com/forms/d/e/1FAIpQLSfA-UQvuJkVaTuOYdc2dbkIfKFV-M4NhJ0G9rBYmlIiLGnftg/viewform';
     const status = document.getElementById('connectionStatus');
     const frame = document.getElementById('availabilityForm');
     const fallback = document.querySelector('.fallback');
@@ -44,10 +44,16 @@ if ('IntersectionObserver' in window && !preference.matches) {
         form.searchParams.delete('embedded');
         fallback.querySelector('a').href = form.href;
         direct.href = form.href;
-        form.searchParams.set('embedded', 'true');
-        frame.src = form.href;
+        if(form.origin+form.pathname==="https://docs.google.com/forms/d/e/1FAIpQLSfA-UQvuJkVaTuOYdc2dbkIfKFV-M4NhJ0G9rBYmlIiLGnftg/viewform"){
+            frame.src = 'custom-form.html?embed=1';
+            frame.classList.add('custom-primary');
+            frame.title = 'CommonTime meeting request';
+        }else{
+            form.searchParams.set('embedded', 'true');
+            frame.src = form.href;
+        }
         frame.hidden = fallback.hidden = direct.hidden = false;
-        status.textContent = 'Connected to your organizer’s form · check the form title before submitting';
+        status.textContent = frame.classList.contains('custom-primary') ? 'Choose your date, time, and meeting length.' : 'Your organizer’s form · check the title before submitting';
     } catch (error) {
         frame.removeAttribute('src');
         frame.hidden = fallback.hidden = direct.hidden = true;

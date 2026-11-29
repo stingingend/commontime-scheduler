@@ -963,3 +963,5 @@ footer a {
 @media(max-width:1000px){.booking{grid-template-columns:275px minmax(0,1fr);gap:22px}.wrap{padding-left:30px;padding-right:30px}}
 @media(max-width:800px){.booking{grid-template-columns:1fr}.companion{position:static;max-width:none}.companion h2{font-size:32px}.companion-brand small{max-width:none}.companion-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.companion-steps li{padding-left:26px}.companion .time-helper{margin-top:12px}.formbox iframe{height:1850px}}
 @media(max-width:450px){.companion-steps{display:block}.wrap{padding-left:18px;padding-right:18px}}
+
+.formbox iframe.custom-primary{height:1120px;background:#fffdf9}@media(max-width:700px){.formbox iframe.custom-primary{height:1240px}}
