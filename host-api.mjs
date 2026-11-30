@@ -18,14 +18,26 @@ export function schemaFromGoogle(form){
  }
  return validateSchema({formUrl:form.responderUri,title:form.info.title,description:form.info.description||'',collectEmail:form.settings?.emailCollectionType==='RESPONDER_INPUT',questions},form.responderUri);
 }
-export function createRequests(title,description){
+export const DEFAULT_QUESTIONS=[{title:'What is the meeting about?',type:'text',required:true},{title:'When are you available?',help:'Include a future date, time, time zone, and meeting length.',type:'paragraph',required:true}];
+export function questionItem(q){
+ if(!String(q.title||'').trim())throw Error('Give every question a title.');
+ const question={required:!!q.required,...(q.questionId?{questionId:q.questionId}:{})};
+ if(['text','paragraph'].includes(q.type))question.textQuestion={paragraph:q.type==='paragraph'};
+ else if(['radio','checkbox','select'].includes(q.type)){
+  const choices=(q.options||[]).map(v=>String(v).trim()).filter(Boolean);
+  if(choices.length<2||choices.length>100||new Set(choices).size!==choices.length)throw Error('Choice questions need 2–100 different answer options.');
+  question.choiceQuestion={type:{radio:'RADIO',checkbox:'CHECKBOX',select:'DROP_DOWN'}[q.type],options:choices.map(value=>({value}))};
+ }else throw Error('Choose a supported question type.');
+ return {title:q.title.trim(),description:String(q.help||''),...(q.itemId?{itemId:q.itemId}:{}),questionItem:{question}};
+}
+export function createRequests(title,description,questions=DEFAULT_QUESTIONS,collectEmail=true){
  if(!String(title).trim()||String(title).length>100)throw Error('Enter a meeting title of up to 100 characters.');
  if(String(description).length>500)throw Error('Keep the introduction to 500 characters.');
+ if(!questions.length||questions.length>50)throw Error('Add between 1 and 50 questions.');
  return [
   {updateFormInfo:{info:{description},updateMask:'description'}},
-  {updateSettings:{settings:{emailCollectionType:'RESPONDER_INPUT'},updateMask:'emailCollectionType'}},
-  {createItem:{item:{title:'What is the meeting about?',questionItem:{question:{required:true,textQuestion:{paragraph:false}}}},location:{index:0}}},
-  {createItem:{item:{title:'When are you available?',description:'Include a future date, time, time zone, and meeting length.',questionItem:{question:{required:true,textQuestion:{paragraph:true}}}},location:{index:1}}}
+  {updateSettings:{settings:{emailCollectionType:collectEmail?'RESPONDER_INPUT':'DO_NOT_COLLECT'},updateMask:'emailCollectionType'}},
+  ...questions.map((q,index)=>({createItem:{item:questionItem(q),location:{index}}}))
  ];
 }
 export class HostAPI{
@@ -39,13 +51,29 @@ export class HostAPI{
   if(!response.ok){if(response.status===401)this.disconnect();throw Error(data.error?.message||'Google could not complete the request.');}return data;
  }
  async load(input){return this.request('/'+encodeURIComponent(formIdFromInput(input)));}
- async create(title,description,onDraft=()=>{}){
-  const requests=createRequests(title,description);
+ async create(title,description,onDraft=()=>{},questions=DEFAULT_QUESTIONS,collectEmail=true){
+  const requests=createRequests(title,description,questions,collectEmail);
   const draft=await this.request('','POST',{info:{title:title.trim(),documentTitle:title.trim()}});
   onDraft(draft);
   const base='/'+encodeURIComponent(draft.formId);
   await this.request(base+':batchUpdate','POST',{includeFormInResponse:true,requests});
   await this.request(base+':setPublishSettings','POST',{publishSettings:{publishState:{isPublished:true,isAcceptingResponses:true}},updateMask:'publishState'});
   return this.request(base);
+ }
+ async save(form,title,description,questions,collectEmail){
+  createRequests(title,description,questions,collectEmail);
+  const current=await this.load(form.formId);
+  if(form.revisionId&&current.revisionId!==form.revisionId)throw Error('This form changed in Google. Load its questions again before saving.');
+  const old=current.items||[],kept=new Set(questions.map(q=>q.itemId).filter(Boolean));
+  if(questions.some(q=>q.itemId&&!old.some(item=>item.itemId===q.itemId)))throw Error('Load this form again before saving.');
+  const removed=old.map((item,index)=>({item,index})).filter(({item})=>item.questionItem&&!kept.has(item.itemId));
+  const remaining=old.filter(item=>!removed.some(r=>r.item.itemId===item.itemId));
+  const requests=[{updateFormInfo:{info:{title,description},updateMask:'title,description'}},{updateSettings:{settings:{emailCollectionType:collectEmail?'RESPONDER_INPUT':'DO_NOT_COLLECT'},updateMask:'emailCollectionType'}}];
+  removed.reverse().forEach(({index})=>requests.push({deleteItem:{location:{index}}}));
+  let end=remaining.length;
+  questions.forEach(q=>{if(q.itemId){requests.push({updateItem:{item:questionItem(q),location:{index:remaining.findIndex(item=>item.itemId===q.itemId)},updateMask:'title,description,questionItem'}});}else requests.push({createItem:{item:questionItem(q),location:{index:end++}}});});
+  const body={requests,...(current.revisionId?{writeControl:{requiredRevisionId:current.revisionId}}:{})};
+  await this.request('/'+encodeURIComponent(current.formId)+':batchUpdate','POST',body);
+  return this.load(current.formId);
  }
 }
