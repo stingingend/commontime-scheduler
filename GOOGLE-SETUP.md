@@ -1,5 +1,17 @@
 # Enable real Forms responses and Calendar events
 
+## Create and connect forms on the website
+
+Open `manage.html` (the main Form studio and My form pages links now point here). Connect Google, then create a new meeting form or load an existing form using its editor URL. This host workspace requests `forms.body` so it can create forms and load their questions. It does not request Calendar or response-read access; the separate Responses & calendar workspace keeps its existing scopes.
+
+The owner must allow the Google Forms permission in Google's consent screen. The configured OAuth client must allow `https://stingingend.github.io` and have Google Forms API enabled. Google can restrict test-user access or require app verification. The site cannot bypass those requirements.
+
+Participant links contain a snapshot of the supported questions and submit back to that Google Form. Refresh the link after editing questions. This removes the need to publish a new hard-coded registry entry for each new form. Tokens remain in memory and are not put in links or browser storage.
+
+Creating a form publishes it and turns on response collection. Failed setup displays the created editor link for recovery. It does not install the CommonTime Apps Script scheduling trigger. Configure that trigger in the host add-on for automatic Gemini/calendar/email processing, or use the existing manual response review workspace.
+
+Run `node --test host-api.test.mjs` for creation sequencing, recoverable failures, scope expiry, question mapping, and portable share-link checks. A live Google creation/answer-mapping acceptance test must also pass before claiming a fully verified integration.
+
 The `live.html` organizer workspace uses Google Identity Services and the Google Forms and Calendar REST APIs directly. It works on GitHub Pages. The existing Apps Script form creator can continue creating forms; paste a created form's **editor** URL into this workspace to review its responses.
 
 ## One-time site owner setup
