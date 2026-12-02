@@ -1,6 +1,8 @@
 import {readParticipant,normalizeForm} from './domain.mjs';
-import {pagesAPI} from './pages-api.mjs';
+import {questionPayload} from './question-schema.mjs?v=20261202-easy';
+import {pagesAPI} from './pages-api.mjs?v=20261202-easy';
 const $=id=>document.getElementById(id);
+document.querySelector('.meeting-jump').addEventListener('click',event=>{event.preventDefault();$('availability').scrollIntoView({block:'start',behavior:'smooth'});});
 try{
  const pageId=location.pathname.startsWith('/forms/')?location.pathname.slice('/forms/'.length):new URLSearchParams(location.search).get('page');
  const meeting=pageId?await pagesAPI.get(pageId):{...readParticipant(location.search),purpose:(new URLSearchParams(location.search).get('purpose')||'').slice(0,500)},form=new URL(normalizeForm(meeting.formUrl));
@@ -11,8 +13,8 @@ try{
  $('participantDirect').href=form.href;$('participantFallback').href=form.href;
  {
   const frame=$('participantForm');frame.title='CommonTime custom form';
-  const custom=new URL('question-form.html',import.meta.url);custom.searchParams.set('v','questions3');custom.searchParams.set('embed','1');custom.searchParams.set('form',form.href);
-  const questions=new URLSearchParams(location.search).get('questions');if(questions)custom.searchParams.set('questions',questions);
+  const custom=new URL('question-form.html',import.meta.url);custom.searchParams.set('v','20261202-easy');custom.searchParams.set('embed','1');custom.searchParams.set('form',form.href);
+  const savedURL=meeting.path?new URL(meeting.path,location.href):null;const questions=questionPayload(location.search,location.hash)||(meeting.questions?JSON.stringify(meeting.questions):savedURL?questionPayload(savedURL.search,savedURL.hash):null);if(questions)custom.hash=new URLSearchParams({questions}).toString();
   frame.src=custom.href;frame.id='participantCustomForm';
   frame.addEventListener('load',()=>{try{const main=frame.contentDocument.querySelector('.question-shell');if(main){const resize=()=>frame.style.height=(main.scrollHeight+16)+'px';new ResizeObserver(resize).observe(main);resize();}}catch{}});
   document.querySelector('.participant-provider').textContent='CommonTime';

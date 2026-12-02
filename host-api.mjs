@@ -1,5 +1,5 @@
 import {formIdFromInput} from './google-api.mjs';
-import {validateSchema} from './question-schema.mjs';
+import {validateSchema} from './question-schema.mjs?v=20261202-easy';
 export const HOST_SCOPE='https://www.googleapis.com/auth/forms.body';
 export function schemaFromGoogle(form){
  if(form.settings?.quizSettings?.isQuiz)throw Error('Quizzes need the Google Forms version.');
@@ -34,6 +34,7 @@ export function createRequests(title,description,questions=DEFAULT_QUESTIONS,col
  if(!String(title).trim()||String(title).length>100)throw Error('Enter a meeting title of up to 100 characters.');
  if(String(description).length>500)throw Error('Keep the introduction to 500 characters.');
  if(!questions.length||questions.length>50)throw Error('Add between 1 and 50 questions.');
+ if(JSON.stringify({title,description,questions}).length>34000)throw Error('This form is too large for a participant link. Shorten the questions or remove some answer choices.');
  return [
   {updateFormInfo:{info:{description},updateMask:'description'}},
   {updateSettings:{settings:{emailCollectionType:collectEmail?'RESPONDER_INPUT':'DO_NOT_COLLECT'},updateMask:'emailCollectionType'}},

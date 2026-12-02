@@ -1,4 +1,4 @@
-import {StaticPages} from './static-pages.mjs?v=20261130';
+import {StaticPages} from './static-pages.mjs?v=20261202-easy';
 let storage;try{storage=globalThis.localStorage;}catch{}
 export const pagesAPI=new StaticPages(storage);
 export async function registerCreatedGoogleForm(result){

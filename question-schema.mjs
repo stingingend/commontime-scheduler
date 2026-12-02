@@ -12,8 +12,9 @@ export function validateSchema(value,formUrl){
  });
  return {formUrl:form,title:String(value.title||'Your availability').slice(0,200),description:String(value.description||'').slice(0,2000),collectEmail:!!value.collectEmail,questions};
 }
-export async function loadSchema(formUrl,search=location.search){
- const supplied=new URLSearchParams(search).get('questions');
+export function questionPayload(search,hash=''){return new URLSearchParams(hash.replace(/^#/,'')).get('questions')||new URLSearchParams(search).get('questions');}
+export async function loadSchema(formUrl,search=location.search,hash=globalThis.location?.hash||''){
+ const supplied=questionPayload(search,hash);
  if(supplied){if(supplied.length>40000)throw Error('The question link is too long.');return validateSchema(JSON.parse(supplied),formUrl);}
  const response=await fetch(new URL('form-questions.json?v=20261129-questions',import.meta.url));
  if(!response.ok)throw Error('Could not load the form questions.');
