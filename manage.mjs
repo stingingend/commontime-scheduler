@@ -1,6 +1,6 @@
 import {GOOGLE_CLIENT_ID} from './google-config.mjs';
-import {HostAPI,HOST_SCOPE,schemaFromGoogle,DEFAULT_QUESTIONS,createRequests} from './host-api.mjs?v=20261202-easy';
-import {pagesAPI} from './pages-api.mjs?v=20261202-easy';
+import {HostAPI,HOST_SCOPE,schemaFromGoogle,DEFAULT_QUESTIONS,createRequests} from './host-api.mjs?v=20261202-save';
+import {pagesAPI} from './pages-api.mjs?v=20261202-save';
 import {generateTimeOptions} from './time-options.mjs?v=20261130-times';
 import {questionField} from './question-fields.mjs?v=20261202';
 import {saveEditorDraft,readEditorDraft} from './editor-draft.mjs?v=20261202';
@@ -53,7 +53,7 @@ function connectGoogle(next=null){
 async function list(){const root=$('managedPages');root.replaceChildren();const pages=await pagesAPI.list();if(!pages.length){const p=document.createElement('p');p.textContent='Your created and connected forms will appear here.';root.append(p);return;}for(const page of pages){const row=document.createElement('div');row.className='managed-page';const title=document.createElement('strong');title.textContent=page.title;const open=document.createElement('a');open.href=new URL(page.path,location.href).href;open.textContent='Open participant page ↗';const edit=document.createElement('a');edit.href=page.formUrl;edit.target='_blank';edit.rel='noopener noreferrer';edit.textContent='Google Forms alternative ↗';row.append(title,open,edit);if(page.editorUrl){const load=document.createElement('button');load.type='button';load.className='button';load.textContent='Edit form';load.addEventListener('click',()=>{$('existingEditor').value=page.editorUrl;$('existingGoogleForm').requestSubmit();});row.append(load);}root.append(row);}}
 async function show(form){
  if(form.publishSettings&&(!form.publishSettings.publishState?.isPublished||!form.publishSettings.publishState?.isAcceptingResponses))throw Error('Publish this form and enable responses in Google Forms, then load its questions again.');
- const schema=schemaFromGoogle(form),url=new URL('forms.html',location.href);url.searchParams.set('v','20261202-easy');url.searchParams.set('form',schema.formUrl);url.searchParams.set('title',schema.title);url.searchParams.set('purpose',schema.description.slice(0,500));url.hash=new URLSearchParams({questions:JSON.stringify(schema)}).toString();
+ const schema=schemaFromGoogle(form),url=new URL('forms.html',location.href);url.searchParams.set('v','20261202-save');url.searchParams.set('form',schema.formUrl);url.searchParams.set('title',schema.title);url.searchParams.set('purpose',schema.description.slice(0,500));url.hash=new URLSearchParams({questions:JSON.stringify(schema)}).toString();
  edit(form,schema);persistDraft();
  $('hostResult').hidden=false;$('loadedTitle').textContent=schema.title;$('loadedQuestions').textContent=schema.questions.length+' questions loaded from Google'+(schema.collectEmail?', plus email collection.':'.');$('hostInvite').value=url.href;$('previewHostInvite').href=url.href;$('editHostForm').href='https://docs.google.com/forms/d/'+encodeURIComponent(form.formId)+'/edit';
  $('hostQuestions').replaceChildren(...schema.questions.map(q=>{const li=document.createElement('li');li.textContent=q.title+(q.required?' (required)':'');return li;}));

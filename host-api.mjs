@@ -1,6 +1,11 @@
 import {formIdFromInput} from './google-api.mjs';
 import {validateSchema} from './question-schema.mjs?v=20261202-easy';
 export const HOST_SCOPE='https://www.googleapis.com/auth/forms.body';
+function editableContent(form){
+ // Revision IDs can change for reasons other than question edits. Compare the
+ // fields this editor writes, then use Google's latest revision for the batch.
+ return JSON.stringify({schema:schemaFromGoogle(form),items:(form.items||[]).filter(item=>item.questionItem).map(item=>({itemId:item.itemId,questionId:item.questionItem.question.questionId,shuffle:!!item.questionItem.question.choiceQuestion?.shuffle}))});
+}
 export function schemaFromGoogle(form){
  if(form.settings?.quizSettings?.isQuiz)throw Error('Quizzes need the Google Forms version.');
  if(form.settings?.emailCollectionType==='VERIFIED')throw Error('This form requires verified Google sign-in. Use Google Forms, or change email collection to responder input.');
@@ -64,7 +69,7 @@ export class HostAPI{
  async save(form,title,description,questions,collectEmail){
   createRequests(title,description,questions,collectEmail);
   const current=await this.load(form.formId);
-  if(form.revisionId&&current.revisionId!==form.revisionId)throw Error('This form changed in Google. Load its questions again before saving.');
+  if(editableContent(current)!==editableContent(form))throw Error('The questions or settings changed in Google. Your draft is kept here. Load the latest form before saving.');
   const old=current.items||[],kept=new Set(questions.map(q=>q.itemId).filter(Boolean));
   if(questions.some(q=>q.itemId&&!old.some(item=>item.itemId===q.itemId)))throw Error('Load this form again before saving.');
   const removed=old.map((item,index)=>({item,index})).filter(({item})=>item.questionItem&&!kept.has(item.itemId));
