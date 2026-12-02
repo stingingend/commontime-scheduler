@@ -1,6 +1,7 @@
 import {formIdFromInput} from './google-api.mjs';
 import {validateSchema} from './question-schema.mjs?v=20261202-easy';
 export const HOST_SCOPE='https://www.googleapis.com/auth/forms.body';
+export function formReady(form){return !form.publishSettings||!!(form.publishSettings.publishState?.isPublished&&form.publishSettings.publishState?.isAcceptingResponses);}
 function editableContent(form){
  // Revision IDs can change for reasons other than question edits. Compare the
  // fields this editor writes, then use Google's latest revision for the batch.
@@ -30,7 +31,7 @@ export function questionItem(q){
  if(['text','paragraph'].includes(q.type))question.textQuestion={paragraph:q.type==='paragraph'};
  else if(['radio','checkbox','select'].includes(q.type)){
   const choices=(q.options||[]).map(v=>String(v).trim()).filter(Boolean);
-  if(choices.length<2||choices.length>100||new Set(choices).size!==choices.length)throw Error('Choice questions need 2–100 different answer options.');
+  if(choices.length<1||choices.length>100||new Set(choices).size!==choices.length)throw Error('Choice questions need 1–100 different answer options.');
   question.choiceQuestion={type:{radio:'RADIO',checkbox:'CHECKBOX',select:'DROP_DOWN'}[q.type],options:choices.map(value=>({value}))};
  }else throw Error('Choose a supported question type.');
  return {title:q.title.trim(),description:String(q.help||''),...(q.itemId?{itemId:q.itemId}:{}),questionItem:{question}};
@@ -57,6 +58,13 @@ export class HostAPI{
   if(!response.ok){if(response.status===401)this.disconnect();throw Error(data.error?.message||'Google could not complete the request.');}return data;
  }
  async load(input){return this.request('/'+encodeURIComponent(formIdFromInput(input)));}
+ async publish(input){
+  const form=await this.load(input);
+  if(!form.publishSettings)throw Error('Open this older form in Google Forms to enable responses.');
+  const base='/'+encodeURIComponent(form.formId);
+  await this.request(base+':setPublishSettings','POST',{publishSettings:{publishState:{isPublished:true,isAcceptingResponses:true}},updateMask:'publishState'});
+  return this.load(form.formId);
+ }
  async create(title,description,onDraft=()=>{},questions=DEFAULT_QUESTIONS,collectEmail=true){
   const requests=createRequests(title,description,questions,collectEmail);
   const draft=await this.request('','POST',{info:{title:title.trim(),documentTitle:title.trim()}});
