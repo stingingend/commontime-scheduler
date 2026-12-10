@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CommonTime — Find a time everyone is free</title>
+  <meta name="description"
+    content="CommonTime is a Google Forms add-on that reads everyone's availability with Gemini and puts the best meeting time on Google Calendar automatically.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="product.html"><span class="mark" aria-hidden="true">◷</span>CommonTime</a>
+      <nav class="nav-links" aria-label="Main">
+        <a class="hide-sm" href="#features">Features</a>
+        <a class="hide-sm" href="#how">How it works</a>
+        <a href="pricing.html">Pricing</a>
+        <a class="hide-sm" href="#about">About</a>
+        <a class="hide-sm" href="manage.html">Workspace</a>
+        <a class="btn btn-primary btn-small" href="#install">Get the add-on</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">Scheduling add-on for Google Forms</span>
+          <h1>Find a time <em>everyone</em> is free.</h1>
+          <p class="lede">Send one Google Form. People answer in plain words — “Tuesday after 2 works.” CommonTime
+            reads every reply, checks your calendar, and books the best slot for the whole group.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="#install">Get the add-on <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#how">See how it works</a>
+          </div>
+          <p class="note">Free while in beta · Works inside the Google Forms you already use</p>
+        </div>
+
+        <div class="card grid-card" role="img"
+          aria-label="Availability grid for an organizer and three respondents. 2 PM is the only hour all four are free, so CommonTime schedules the meeting then.">
+          <div class="gc-head"><strong>Team kickoff</strong><span class="note">Thu · 4 people</span></div>
+          <div class="avail" aria-hidden="true">
+            <span></span>
+            <span class="hr">9</span><span class="hr">10</span><span class="hr">11</span><span class="hr">12</span>
+            <span class="hr">1</span><span class="hr pick">2</span><span class="hr">3</span><span class="hr">4</span>
+
+            <span class="who">You</span>
+            <span class="c busy"></span><span class="c busy"></span><span class="c free"></span><span class="c busy"></span>
+            <span class="c free"></span><span class="c pick"></span><span class="c free"></span><span class="c busy"></span>
+
+            <span class="who">Maya</span>
+            <span class="c free"></span><span class="c free"></span><span class="c"></span><span class="c"></span>
+            <span class="c free"></span><span class="c pick"></span><span class="c"></span><span class="c"></span>
+
+            <span class="who">Jordan</span>
+            <span class="c"></span><span class="c"></span><span class="c free"></span><span class="c free"></span>
+            <span class="c"></span><span class="c pick"></span><span class="c free"></span><span class="c free"></span>
+
+            <span class="who">Priya</span>
+            <span class="c"></span><span class="c"></span><span class="c"></span><span class="c free"></span>
+            <span class="c free"></span><span class="c pick"></span><span class="c free"></span><span class="c"></span>
+          </div>
+          <div class="legend" aria-hidden="true">
+            <span><i style="background:var(--lavender)"></i>Available</span>
+            <span><i style="background:#e0dbe5"></i>Busy on your calendar</span>
+            <span><i style="background:var(--apricot)"></i>Common time</span>
+          </div>
+          <div class="gc-result"><span aria-hidden="true">✓</span><span><strong>Thursday, 2:00 PM</strong> booked ·
+              invites sent to 3 guests</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INTEGRATIONS ================= -->
+    <section class="integrations" aria-label="Integrations">
+      <div class="wrap">
+        <p class="caption eyebrow" style="display:flex;justify-content:center">Three Google tools, one hand-off</p>
+        <div class="flow">
+          <div class="flow-item">
+            <!-- Simplified product icons. Swap for official logo files if brand guidelines require. -->
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M12 4h16l10 10v26a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z" fill="#673ab7" />
+              <path d="M28 4l10 10H30a2 2 0 0 1-2-2z" fill="#b39ddb" />
+              <g fill="#fff">
+                <circle cx="16" cy="23" r="1.6" /><rect x="20" y="21.7" width="13" height="2.6" rx="1" />
+                <circle cx="16" cy="29" r="1.6" /><rect x="20" y="27.7" width="13" height="2.6" rx="1" />
+                <circle cx="16" cy="35" r="1.6" /><rect x="20" y="33.7" width="13" height="2.6" rx="1" />
+              </g>
+            </svg>
+            <div><strong>Google Forms</strong><span>Collects everyone's availability</span></div>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-item">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <defs>
+                <linearGradient id="gem" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0" stop-color="#4285f4" /><stop offset=".6" stop-color="#9b72cb" />
+                  <stop offset="1" stop-color="#d96570" />
+                </linearGradient>
+              </defs>
+              <path d="M24 4c1.2 10.6 9.4 18.800 20 20-10.600 1.200-18.800 9.400-20 20-1.200-10.600-9.400-18.800-20-20 10.600-1.200 18.800-9.400 20-20z"
+                fill="url(#gem)" />
+            </svg>
+            <div><strong>Google Gemini</strong><span>Turns plain-language replies into times</span></div>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-item">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <rect x="6" y="8" width="36" height="34" rx="5" fill="#4285f4" />
+              <rect x="11" y="17" width="26" height="20" rx="2" fill="#fff" />
+              <rect x="14" y="4" width="4" height="9" rx="2" fill="#1a56c4" />
+              <rect x="30" y="4" width="4" height="9" rx="2" fill="#1a56c4" />
+              <text x="24" y="33" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700"
+                font-size="14" fill="#4285f4">31</text>
+            </svg>
+            <div><strong>Google Calendar</strong><span>Books the event and invites guests</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Main features</span>
+          <h2>Everything happens where the form already lives.</h2>
+          <p>No new scheduling site for your invitees to learn. CommonTime sits in the Google Forms editor and does
+            the back-and-forth for you.</p>
+        </div>
+
+        <!-- 1. Sidebar -->
+        <div class="feature wide-shot">
+          <div class="f-copy">
+            <span class="eyebrow">Forms editor sidebar</span>
+            <h3>Set it up once, in a sidebar.</h3>
+            <p>Open CommonTime from the add-ons menu of any Google Form. Every setting is in one panel next to your
+              questions.</p>
+            <ul>
+              <li><strong>Scheduling mode</strong> — one event per reply, or one event for the whole group.</li>
+              <li><strong>Availability window</strong> — look 7, 14 or 30 days ahead.</li>
+              <li><strong>Calendar sync</strong> — one button turns automatic scheduling on or off.</li>
+            </ul>
+          </div>
+          <figure class="card shot">
+            <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>Google Forms — editor</span></div>
+            <div class="editor">
+              <div class="canvas" aria-hidden="true">
+                <div class="gform title"><b>Team kickoff</b><span class="note">When can you meet?</span></div>
+                <div class="gform"><span class="q">Meeting Summary / Purpose <span class="req">*</span></span>
+                  <div class="line">Short answer text</div>
+                </div>
+                <div class="gform"><span class="q">Proposed Date and Time <span class="req">*</span></span>
+                  <div class="line">Long answer text</div>
+                </div>
+              </div>
+              <iframe src="sidebar-preview.html" title="Live preview of the CommonTime sidebar" loading="lazy"></iframe>
+            </div>
+            <figcaption>The CommonTime sidebar, rendered live from the add-on's own markup. Scroll it — buttons are
+              in demo mode.</figcaption>
+          </figure>
+        </div>
+
+        <!-- 2. Form configuration -->
+        <div class="feature">
+          <div class="f-copy">
+            <span class="eyebrow">Form configuration</span>
+            <h3>A ready-made form in one click.</h3>
+            <p>Pick a template and CommonTime builds the questions and switches on email collection, so every reply
+              can become a calendar guest.</p>
+            <ul>
+              <li><strong>Standard 30-min Meeting</strong> — invitees type the time that suits them.</li>
+              <li><strong>Strict Publisher Slots</strong> — invitees tick boxes from the hours your own calendar
+                shows as free (weekday-style 9–5 hours, next five days).</li>
+            </ul>
+          </div>
+          <figure class="card shot">
+            <div class="form-pad" aria-hidden="true">
+              <div class="gform title"><b>CommonTime Scheduler - Select Available Slots</b></div>
+              <div class="gform"><span class="q">Email <span class="req">*</span></span>
+                <div class="line">Your email</div>
+              </div>
+              <div class="gform"><span class="q">Select all time slots that work for you <span
+                    class="req">*</span></span>
+                <div class="opt on">Thu 12/10, 11:00 AM</div>
+                <div class="opt">Thu 12/10, 1:00 PM</div>
+                <div class="opt on">Thu 12/10, 2:00 PM</div>
+                <div class="opt on">Fri 12/11, 9:00 AM</div>
+              </div>
+            </div>
+            <figcaption>The “Strict Publisher Slots” template: choices come from your free calendar hours.</figcaption>
+          </figure>
+        </div>
+
+        <!-- 3. Gemini -->
+        <div class="feature">
+          <div class="f-copy">
+            <span class="eyebrow">Powered by Gemini</span>
+            <h3>People write like people. Gemini does the parsing.</h3>
+            <p>Each submission goes to Google Gemini, which returns a clean start time, end time, title and
+              description. No date pickers, no time-zone maths for your invitees.</p>
+            <ul>
+              <li>Understands “tomorrow at 3 for half an hour” relative to today and your time zone.</li>
+              <li>Retries with back-off and falls back to another Gemini model if one is busy or unavailable.</li>
+              <li>Rejects answers that don't produce a valid start and end, instead of guessing.</li>
+            </ul>
+          </div>
+          <figure class="card shot">
+            <div class="parse">
+              <div class="bubble"><small>Form answer from maya@example.com</small>Project strategy sync — tomorrow at
+                3:00 PM for 30 minutes</div>
+              <div class="down" aria-hidden="true">↓ Gemini</div>
+              <pre class="json" aria-label="Structured result returned by Gemini">{
+  <span class="k">"summary"</span>:   "Project strategy sync",
+  <span class="k">"startTime"</span>: "2026-12-10T15:00:00-05:00",
+  <span class="k">"endTime"</span>:   "2026-12-10T15:30:00-05:00",
+  <span class="k">"description"</span>: "Scheduled with CommonTime"
+}</pre>
+            </div>
+            <figcaption>What CommonTime asks Gemini for: four fields, returned as JSON.</figcaption>
+          </figure>
+        </div>
+
+        <!-- 4. Best-time scoring -->
+        <div class="feature">
+          <div class="f-copy">
+            <span class="eyebrow">Group mode</span>
+            <h3>The best slot, not just the first one.</h3>
+            <p>In Group mode CommonTime waits for replies to settle, then scores every half-hour slot across
+              everyone's stated availability and picks the winner.</p>
+            <ul>
+              <li>Skips anything that clashes with your own Google Calendar.</li>
+              <li>Rewards slots more people can make, working hours, and sooner dates.</li>
+              <li>New replies re-run the scoring and move the same event — no duplicates.</li>
+            </ul>
+          </div>
+          <figure class="card shot">
+            <div class="score">
+              <table>
+                <thead>
+                  <tr><th>Slot</th><th>Who can make it</th><th>Score</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Thu 11:00 AM</td><td>1 of 3</td><td>80</td></tr>
+                  <tr class="best"><td>Thu 2:00 PM</td><td>3 of 3</td><td>180</td></tr>
+                  <tr><td>Thu 3:00 PM</td><td>2 of 3</td><td>130</td></tr>
+                  <tr><td>Fri 6:00 PM</td><td>2 of 3</td><td>109</td></tr>
+                </tbody>
+              </table>
+              <div class="rule-chips" aria-label="Scoring rules">
+                <span>+50 per person available</span><span>+20 between 9 and 5</span><span>up to +10 for sooner
+                  dates</span><span>organizer conflicts excluded</span>
+              </div>
+            </div>
+            <figcaption>Example scoring for a meeting later this week. The highest total becomes the meeting.</figcaption>
+          </figure>
+        </div>
+
+        <!-- 5. Invites & email -->
+        <div class="feature">
+          <div class="f-copy">
+            <span class="eyebrow">Auto invites &amp; email</span>
+            <h3>On the calendar, in the inbox — automatically.</h3>
+            <p>Once a time is chosen, CommonTime creates the Google Calendar event, adds every respondent as a guest,
+              and emails a confirmation to you and to them.</p>
+            <ul>
+              <li>Guests get a standard Google Calendar invitation they can accept or decline.</li>
+              <li>Reminders follow each person's own Google Calendar notification settings.</li>
+              <li>If someone resubmits, the existing event is updated rather than doubled.</li>
+            </ul>
+          </div>
+          <figure class="card shot">
+            <div class="notify">
+              <div class="event">
+                <b>Group Meeting</b>
+                <div class="when">Thursday, December 10 · 2:00 – 2:30 PM</div>
+                <div class="guests"><span>you (organizer)</span><span>maya@example.com</span><span>jordan@example.com</span><span>priya@example.com</span>
+                </div>
+                <div class="rsvp">Going? <i>Yes</i><i>No</i><i>Maybe</i></div>
+              </div>
+              <div class="mail">
+                <div class="subj">Meeting Confirmed: Group Meeting</div>
+                <div class="from">CommonTime · to maya@example.com</div>
+                <p>Your meeting 'Group Meeting' has been scheduled in the CommonTime calendar. A calendar invitation
+                  has also been sent.</p>
+              </div>
+            </div>
+            <figcaption>The calendar invitation and the confirmation email each guest receives.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="how" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">How it works</span>
+          <h2>Three steps from “when are you free?” to a booked meeting.</h2>
+          <p>You do step one. Your invitees do step two. CommonTime does step three.</p>
+        </div>
+        <div class="steps">
+          <article class="step" id="install">
+            <div class="who">Organizer</div>
+            <h3>Install the add-on in your form</h3>
+            <p>Add CommonTime to Google Forms, then set up the form you want to send.</p>
+            <ol>
+              <li>Get CommonTime from the <a href="https://github.com/CSCI591USCAiken/CommonTime">install page</a> and
+                allow the permissions it asks for.</li>
+              <li>In your form, open <code>Add-ons</code> → <code>CommonTime</code> → <code>Open CommonTime</code>.</li>
+              <li>Apply a template, pick <code>Single</code> or <code>Group</code>, and press
+                <code>Enable CommonTime Sync</code>.</li>
+            </ol>
+          </article>
+          <article class="step">
+            <div class="who">Invitees</div>
+            <h3>Submit their availability</h3>
+            <p>Share the form link like any Google Form. Invitees enter their email and say when they can meet —
+              nothing to install, no account to create.</p>
+            <div class="step-vis" aria-hidden="true">
+              <div class="row"><span class="dot"></span>maya@example.com<span class="pill">Submitted</span></div>
+              <div class="row"><span class="dot"></span>jordan@example.com<span class="pill">Submitted</span></div>
+              <div class="row"><span class="dot"></span>priya@example.com<span class="pill">Submitted</span></div>
+            </div>
+          </article>
+          <article class="step">
+            <div class="who">CommonTime</div>
+            <h3>Compiles replies and books the best time</h3>
+            <p>Gemini reads each response, CommonTime scores the overlap against your calendar, and the winning time
+              lands on Google Calendar with invitations and confirmation emails.</p>
+            <div class="step-vis" aria-hidden="true">
+              <div class="row"><span class="dot"></span>Replies parsed<span class="pill">3 / 3</span></div>
+              <div class="row"><span class="dot"></span>Best slot<span class="pill">Thu 2:00 PM</span></div>
+              <div class="row"><span class="dot"></span>Invites &amp; emails<span class="pill">Sent</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="band">
+      <div class="wrap">
+        <h2>Stop the reply-all thread.</h2>
+        <p>Try CommonTime on your next meeting. It's free while we're in beta, and paid plans are previewed on the
+          pricing page.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://github.com/CSCI591USCAiken/CommonTime">Install / test the add-on <span
+              aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="pricing.html">View pricing</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">About the developers</span>
+          <h2>Built by two people who were tired of scheduling polls.</h2>
+          <p>CommonTime started as a software engineering project and grew into an add-on we use ourselves.</p>
+        </div>
+        <div class="people">
+          <article class="card person">
+            <div class="avatar" aria-hidden="true">EM</div>
+            <div>
+              <h3>Elisha McCanick</h3>
+              <div class="role">Backend &amp; core logic</div>
+              <p>Wrote the Apps Script backend: form-submit handling, the Gemini parsing pipeline, the slot-scoring
+                algorithm and the Calendar and email integration.</p>
+            </div>
+          </article>
+          <article class="card person">
+            <div class="avatar" aria-hidden="true">TB</div>
+            <div>
+              <h3>Talon Brady</h3>
+              <div class="role">UX, website &amp; branding</div>
+              <p>Designed the CommonTime look and feel, the sidebar experience inside Google Forms, and this
+                website.</p>
+            </div>
+          </article>
+        </div>
+        <div class="card contact" id="contact">
+          <div>
+            <h3>Contact us</h3>
+            <p>Questions, bug reports or tester access requests — open an issue and we'll get back to you.</p>
+          </div>
+          <div class="cta">
+            <a class="btn btn-primary btn-small" href="https://github.com/CSCI591USCAiken/CommonTime/issues/new">Send us a
+              message</a>
+            <a class="btn btn-ghost btn-small" href="https://github.com/CSCI591USCAiken/CommonTime">GitHub repository</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>◷ CommonTime · © 2026 Elisha McCanick &amp; Talon Brady</span>
+      <nav aria-label="Footer">
+        <a href="#features">Features</a><a href="#how">How it works</a><a href="pricing.html">Pricing</a><a
+          href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="wrap" style="margin-top:10px">
+      <span>Google Forms, Google Calendar and Gemini are trademarks of Google LLC. CommonTime is not affiliated with
+        or endorsed by Google.</span>
+    </div>
+  </footer>
+</body>
+
+</html>
