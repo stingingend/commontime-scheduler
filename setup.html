@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Setup guide — CommonTime</title>
+  <meta name="description" content="Step-by-step guide to install and test the CommonTime add-on in a fresh Google Form.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">◷</span>CommonTime</a>
+      <nav class="nav-links" aria-label="Main">
+        <a class="hide-sm" href="index.html#features">Features</a>
+        <a class="hide-sm" href="index.html#how">How it works</a>
+        <a href="pricing.html">Pricing</a>
+        <a class="hide-sm" href="index.html#about">About</a>
+        <a class="btn btn-primary btn-small" href="setup.html" aria-current="page">Setup guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap guide">
+        <div class="section-head">
+          <span class="eyebrow">Setup guide</span>
+          <h2>Install and test CommonTime in a fresh Google Form.</h2>
+          <p>CommonTime is in beta and not yet listed on the Google Workspace Marketplace, so you add it to a form
+            yourself. It takes about ten minutes and needs a Google account and a free Gemini API key.</p>
+        </div>
+
+        <div class="card guide-need">
+          <strong>Before you start</strong>
+          <ul>
+            <li>A Google account with Google Forms and Google Calendar.</li>
+            <li>A Gemini API key from <a href="https://aistudio.google.com/apikey">Google AI Studio</a>.</li>
+            <li>The add-on files from the
+              <a href="https://github.com/CSCI591USCAiken/CommonTime/tree/feature/form-website-sharing">CommonTime
+                repository</a> (branch <code>feature/form-website-sharing</code>).</li>
+          </ul>
+        </div>
+
+        <ol class="guide-steps">
+          <li>
+            <h3>Create a form and open Apps Script</h3>
+            <p>Go to <a href="https://forms.new">forms.new</a> to start a blank Google Form. In the form editor, open
+              the <strong>⋮ More</strong> menu in the top-right corner and choose <strong>Apps Script</strong>. A
+              script project attached to your form opens in a new tab.</p>
+          </li>
+          <li>
+            <h3>Add the CommonTime files</h3>
+            <p>In the Apps Script editor, create one file for each row below and paste in the contents from the
+              repository. Use the names exactly as shown.</p>
+            <div class="table-scroll card">
+              <table class="compare">
+                <thead>
+                  <tr><th scope="col">File in Apps Script</th><th scope="col">Type</th><th scope="col">Copy from</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row"><code>Code</code></th><td>Script</td><td><a
+                        href="https://github.com/CSCI591USCAiken/CommonTime/blob/feature/form-website-sharing/code.js">code.js</a></td></tr>
+                  <tr><th scope="row"><code>website-sharing</code></th><td>Script</td><td><a
+                        href="https://github.com/CSCI591USCAiken/CommonTime/blob/feature/form-website-sharing/website-sharing.js">website-sharing.js</a></td></tr>
+                  <tr><th scope="row"><code>response-gate</code></th><td>Script</td><td><a
+                        href="https://github.com/CSCI591USCAiken/CommonTime/blob/feature/form-website-sharing/response-gate.js">response-gate.js</a></td></tr>
+                  <tr><th scope="row"><code>Sidebar</code></th><td>HTML</td><td><a
+                        href="https://github.com/CSCI591USCAiken/CommonTime/blob/feature/form-website-sharing/Sidebar.html">Sidebar.html</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">The HTML file must be named <code>Sidebar</code> with a capital S, or the panel will not
+              open.</p>
+          </li>
+          <li>
+            <h3>Replace the manifest</h3>
+            <p>Open <strong>Project Settings</strong> (the gear icon) and tick <strong>Show "appsscript.json" manifest
+                file in editor</strong>. Back in the editor, open <code>appsscript.json</code> and replace its contents
+              with the repository's
+              <a href="https://github.com/CSCI591USCAiken/CommonTime/blob/feature/form-website-sharing/appsscript.json">appsscript.json</a>.
+              This lists the permissions CommonTime needs for Forms, Calendar, email and Gemini.</p>
+          </li>
+          <li>
+            <h3>Add your Gemini API key</h3>
+            <p>Still in <strong>Project Settings</strong>, scroll to <strong>Script Properties</strong> and add one
+              property:</p>
+            <pre class="json"><span class="k">Property</span>  gemini_api_key
+<span class="k">Value</span>     your key from Google AI Studio</pre>
+            <p class="note">The key stays in your own script project. It is never placed in the form or on this
+              website.</p>
+          </li>
+          <li>
+            <h3>Open the CommonTime sidebar</h3>
+            <p>Save the project and reload your Google Form. Click the <strong>Add-ons</strong> puzzle-piece icon,
+              choose your script project's name, then <strong>Open CommonTime</strong>. The first time, Google asks
+              you to authorize the script. Because the add-on is unpublished you will see an “unverified app” notice:
+              choose <strong>Advanced</strong> and continue to the project.</p>
+          </li>
+          <li>
+            <h3>Configure the form</h3>
+            <p>In the sidebar:</p>
+            <ul>
+              <li>Press <strong>Check Gemini connection</strong> to confirm your key works.</li>
+              <li>Pick a template and press <strong>Apply Template</strong>. This replaces the form's questions and
+                turns on email collection.</li>
+              <li>Choose <strong>Single</strong> or <strong>Group</strong> scheduling mode.</li>
+              <li>Press <strong>Enable CommonTime Sync</strong>.</li>
+            </ul>
+          </li>
+          <li>
+            <h3>Test it</h3>
+            <p>Open the form's preview or published link, enter an email address, and answer the time question in
+              plain words, for example <em>“Tomorrow at 3 PM for 30 minutes.”</em> Submit, then check your Google
+              Calendar and inbox. In Single mode the event appears shortly after you submit. In Group mode
+              CommonTime waits briefly for more replies before it picks a time.</p>
+            <p class="note">If nothing appears, open the Apps Script editor and look under <strong>Executions</strong>
+              for the error message.</p>
+          </li>
+        </ol>
+
+        <div class="card contact">
+          <div>
+            <h3>Stuck, or want tester access instead?</h3>
+            <p>Open an issue and we will help you get set up.</p>
+          </div>
+          <div class="cta">
+            <a class="btn btn-primary btn-small" href="https://github.com/CSCI591USCAiken/CommonTime/issues/new">Ask
+              for help</a>
+            <a class="btn btn-ghost btn-small" href="index.html#how">Back to how it works</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>◷ CommonTime · © 2026 Elisha McCanick &amp; Talon Brady</span>
+      <nav aria-label="Footer">
+        <a href="index.html#features">Features</a><a href="index.html#how">How it works</a><a
+          href="pricing.html">Pricing</a><a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+
+</html>
